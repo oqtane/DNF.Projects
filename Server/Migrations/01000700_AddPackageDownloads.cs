@@ -19,11 +19,11 @@ namespace DNF.Projects.Migrations
         {
             var projectEntityBuilder = new ProjectEntityBuilder(migrationBuilder, ActiveDatabase);
             projectEntityBuilder.AddStringColumn("Package", 50, true);
-            projectEntityBuilder.UpdateColumn("Package", "''");
+            projectEntityBuilder.UpdateData("Package", "''");
 
             var projectActivityEntityBuilder = new ProjectActivityEntityBuilder(migrationBuilder, ActiveDatabase);
             projectActivityEntityBuilder.AddIntegerColumn("Downloads", true);
-            projectActivityEntityBuilder.UpdateColumn("Downloads", "0");
+            projectActivityEntityBuilder.UpdateData("Downloads", 0);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

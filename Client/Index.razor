@@ -410,14 +410,17 @@
 
     private void GetParameters()
     {
+        _from = DateTime.Now.AddDays(-30);
+        _to = DateTime.Now;
+
         // url parameters
-        if (UrlParameters.ContainsKey("from"))
+        if (UrlParameters.ContainsKey("from") && DateTime.TryParseExact(UrlParameters["from"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime from))
         {
-            _from = DateTime.Parse(UrlParameters["from"]);
+            _from = from;
         }
-        if (UrlParameters.ContainsKey("to"))
+        if (UrlParameters.ContainsKey("to") && DateTime.TryParseExact(UrlParameters["to"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime to))
         {
-            _to = DateTime.Parse(UrlParameters["to"]);
+            _to = to;
         }
         if (UrlParameters.ContainsKey("category"))
         {
@@ -437,11 +440,11 @@
         }
 
         // legacy versions used querystring
-        if (PageState.QueryString.ContainsKey("from") && DateTime.TryParseExact(PageState.QueryString["from"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime from))
+        if (PageState.QueryString.ContainsKey("from") && DateTime.TryParseExact(PageState.QueryString["from"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out from))
         {
             _from = from.Date;
         }
-        if (PageState.QueryString.ContainsKey("to") && DateTime.TryParseExact(PageState.QueryString["to"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime to))
+        if (PageState.QueryString.ContainsKey("to") && DateTime.TryParseExact(PageState.QueryString["to"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out to))
         {
             _to = to.Date;
         }

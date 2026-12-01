@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="../Oqtane.Framework/Oqtane.Server/Oqtane.Server.csproj">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
+  <Project Path="Client\DNF.Projects.Client.csproj" />
+  <Project Path="Server\DNF.Projects.Server.csproj" />
+  <Project Path="Shared\DNF.Projects.Shared.csproj" />
+  <Project Path="Package\DNF.Projects.Package.csproj" />
+</Solution>
+

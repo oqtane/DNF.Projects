@@ -1,6 +1,7 @@
 @using DNF.Projects.Services
 @using DNF.Projects.Models
 @using DNF.Projects.Shared
+@using System.Globalization;
 
 @namespace DNF.Projects
 @inherits ModuleBase
@@ -107,17 +108,17 @@
     {
         try
         {
-            if (UrlParameters.ContainsKey("id"))
+            if (UrlParameters.ContainsKey("id") && int.TryParse(UrlParameters["id"], out int id))
             {
-                _id = int.Parse(UrlParameters["id"]);
+                _id = id;
             }
-            if (UrlParameters.ContainsKey("from"))
+            if (UrlParameters.ContainsKey("from") && DateTime.TryParseExact(UrlParameters["from"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime from))
             {
-                _from = DateTime.Parse(UrlParameters["from"]);
+                _from = from;
             }
-            if (UrlParameters.ContainsKey("to"))
+            if (UrlParameters.ContainsKey("to") && DateTime.TryParseExact(UrlParameters["to"], "MMM-dd-yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime to))
             {
-                _to = DateTime.Parse(UrlParameters["to"]);
+                _to = to;
             }
 
             var project = await ProjectService.GetProjectAsync(_id, ModuleState.ModuleId);
