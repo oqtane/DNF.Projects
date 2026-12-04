@@ -9,9 +9,9 @@ namespace DNF.Projects.Migrations
 {
     [DbContext(typeof(ProjectContext))]
     [Migration("DNF.Projects.01.00.08.00")]
-    public class SplitIssueMetrics : MultiDatabaseMigration
+    public class SplitIssueAndPullRequestMetrics : MultiDatabaseMigration
     {
-        public SplitIssueMetrics(IDatabase database) : base(database)
+        public SplitIssueAndPullRequestMetrics(IDatabase database) : base(database)
         {
         }
 
@@ -23,10 +23,18 @@ namespace DNF.Projects.Migrations
                 newName: RewriteName("ClosedIssues"));
             var projectActivityEntityBuilder = new ProjectActivityEntityBuilder(migrationBuilder, ActiveDatabase);
             projectActivityEntityBuilder.AddIntegerColumn("OpenIssues", true);
+            projectActivityEntityBuilder.AddIntegerColumn("OpenPullRequests", true);
+            projectActivityEntityBuilder.AddIntegerColumn("ClosedPullRequests", true);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropColumn(
+                name: RewriteName("ClosedPullRequests"),
+                table: RewriteName("DNFProjectActivity"));
+            migrationBuilder.DropColumn(
+                name: RewriteName("OpenPullRequests"),
+                table: RewriteName("DNFProjectActivity"));
             migrationBuilder.DropColumn(
                 name: RewriteName("OpenIssues"),
                 table: RewriteName("DNFProjectActivity"));

@@ -33,6 +33,8 @@ namespace DNF.Projects.Models
             }
         }
         public int PullRequests { get; set; }
+        public int? OpenPullRequests { get; set; }
+        public int? ClosedPullRequests { get; set; }
         public int Downloads { get; set; }
 
         public Project Project { get; set; }

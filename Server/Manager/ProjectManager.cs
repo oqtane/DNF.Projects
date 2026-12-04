@@ -94,6 +94,8 @@ namespace DNF.Projects.Manager
                         activity.ClosedIssues = Project.ClosedIssues;
                         activity.OpenIssues = Project.OpenIssues;
                         activity.PullRequests = Project.PullRequests;
+                        activity.OpenPullRequests = Project.OpenPullRequests;
+                        activity.ClosedPullRequests = Project.ClosedPullRequests;
                         activity.Downloads = Project.Downloads;
                         _ProjectActivityRepository.AddProjectActivity(activity);
                     }

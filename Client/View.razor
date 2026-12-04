@@ -54,6 +54,8 @@
                     <th>Closed Issues</th>
                     <th>Open Issues</th>
                     <th>PRs</th>
+                    <th>Open PRs</th>
+                    <th>Closed PRs</th>
                     <th>Downloads</th>
                 </Header>
                 <Row>
@@ -66,6 +68,8 @@
                     <td>@(context.ClosedIssues)</td>
                     <td>@(context.OpenIssues?.ToString() ?? "-")</td>
                     <td>@(context.PullRequests)</td>
+                    <td>@(context.OpenPullRequests?.ToString() ?? "-")</td>
+                    <td>@(context.ClosedPullRequests?.ToString() ?? "-")</td>
                     <td>@(context.Downloads)</td>
                 </Row>
             </Pager>
@@ -167,8 +171,8 @@
 
             if (_refresh)
             {
-                string[] metrics = new string[] { "Watchers", "Stars", "Forks", "Contributors", "Commits", "Closed Issues", "Open Issues", "Pull Requests", "Downloads" };
-                string[] colors = new string[] { "#FF0000", "#FF8000", "#FFFF00", "#00FF00", "#00FFFF", "#0080FF", "#FF00FF", "#0000FF", "#8000FF" };
+                string[] metrics = new string[] { "Watchers", "Stars", "Forks", "Contributors", "Commits", "Closed Issues", "Open Issues", "Pull Requests", "Open PRs", "Closed PRs", "Downloads" };
+                string[] colors = new string[] { "#FF0000", "#FF8000", "#FFFF00", "#00FF00", "#00FFFF", "#0080FF", "#FF00FF", "#0000FF", "#FF80C0", "#80C0FF", "#8000FF" };
 
                 // pivot data for chart
                 List<string> labels = new List<string>();
@@ -188,6 +192,8 @@
                     data["Closed Issues"].Add(activity.ClosedIssues);
                     data["Open Issues"].Add(activity.OpenIssues);
                     data["Pull Requests"].Add(activity.PullRequests);
+                    data["Open PRs"].Add(activity.OpenPullRequests);
+                    data["Closed PRs"].Add(activity.ClosedPullRequests);
                     data["Downloads"].Add(activity.Downloads);
                 }
 

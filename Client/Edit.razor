@@ -120,6 +120,18 @@
                 </div>
             </div>
             <div class="row mb-1 align-items-center">
+                <Label Class="col-sm-3" For="_openpullrequests" HelpText="Number of Open Pull Requests (Leave Blank If Unknown)">Open PRs: </Label>
+                <div class="col-sm-9">
+                    <input id="_openpullrequests" class="form-control" @bind="@_openpullrequests" />
+                </div>
+            </div>
+            <div class="row mb-1 align-items-center">
+                <Label Class="col-sm-3" For="_closedpullrequests" HelpText="Number of Closed Pull Requests (Leave Blank If Unknown)">Closed PRs: </Label>
+                <div class="col-sm-9">
+                    <input id="_closedpullrequests" class="form-control" @bind="@_closedpullrequests" />
+                </div>
+            </div>
+            <div class="row mb-1 align-items-center">
                 <Label Class="col-sm-3" For="_downloads" HelpText="Number of Package Downloads">Downloads: </Label>
                 <div class="col-sm-9">
                     <input id="_downloads" class="form-control" @bind="@_downloads" />
@@ -156,6 +168,8 @@
     string _closedissues;
     string _openissues;
     string _pullrequests;
+    string _openpullrequests;
+    string _closedpullrequests;
     string _downloads;
     string _createdby;
     DateTime _createdon;
@@ -225,6 +239,8 @@
                     activity.ClosedIssues = (string.IsNullOrEmpty(_closedissues) ? 0 : int.Parse(_closedissues));
                     activity.OpenIssues = (string.IsNullOrEmpty(_openissues) ? (int?)null : int.Parse(_openissues));
                     activity.PullRequests = (string.IsNullOrEmpty(_pullrequests) ? 0 : int.Parse(_pullrequests));
+                    activity.OpenPullRequests = (string.IsNullOrEmpty(_openpullrequests) ? (int?)null : int.Parse(_openpullrequests));
+                    activity.ClosedPullRequests = (string.IsNullOrEmpty(_closedpullrequests) ? (int?)null : int.Parse(_closedpullrequests));
                     activity.Downloads = (string.IsNullOrEmpty(_downloads) ? 0 : int.Parse(_downloads));
                     await ProjectActivityService.AddProjectActivityAsync(activity, ModuleState.ModuleId);
                     await logger.LogInformation("Project Activity Added {ProjectActivity}", activity);

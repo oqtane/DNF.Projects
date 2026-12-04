@@ -52,6 +52,10 @@ namespace DNF.Projects.Models
         [NotMapped]
         public int PullRequests { get; set; }
         [NotMapped]
+        public int? OpenPullRequests { get; set; }
+        [NotMapped]
+        public int? ClosedPullRequests { get; set; }
+        [NotMapped]
         public int Downloads { get; set; }
 
     }

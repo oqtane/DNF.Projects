@@ -72,6 +72,8 @@ namespace DNF.Projects.Jobs
                             activity.ClosedIssues = yesterday.ClosedIssues;
                             activity.OpenIssues = yesterday.OpenIssues;
                             activity.PullRequests = yesterday.PullRequests;
+                            activity.OpenPullRequests = yesterday.OpenPullRequests;
+                            activity.ClosedPullRequests = yesterday.ClosedPullRequests;
                         }
 
                         var client = new RestClient("https://api.github.com/");
@@ -171,6 +173,8 @@ namespace DNF.Projects.Jobs
                         }
 
                         // get open pull requests
+                        int? openPullRequests = null;
+                        int? closedPullRequests = null;
                         try
                         {
                             restRequests = ThrottleRestRequests(restRequests);
@@ -179,7 +183,8 @@ namespace DNF.Projects.Jobs
                             request.AddHeader("Authorization", "Bearer " + settings["GithubToken"]);
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
-                            activity.PullRequests = int.Parse(jObject["total_count"].ToString());
+                            openPullRequests = int.Parse(jObject["total_count"].ToString());
+                            activity.OpenPullRequests = openPullRequests;
                         }
                         catch (Exception ex)
                         {
@@ -196,12 +201,18 @@ namespace DNF.Projects.Jobs
                             request.AddHeader("Authorization", "Bearer " + settings["GithubToken"]);
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
-                            activity.PullRequests += int.Parse(jObject["total_count"].ToString());
+                            closedPullRequests = int.Parse(jObject["total_count"].ToString());
+                            activity.ClosedPullRequests = closedPullRequests;
                         }
                         catch (Exception ex)
                         {
                             error = true;
                             log += " - Error: " + request.Resource + " - " + ex.Message;
+                        }
+
+                        if (openPullRequests.HasValue && closedPullRequests.HasValue)
+                        {
+                            activity.PullRequests = openPullRequests.Value + closedPullRequests.Value;
                         }
 
                         // get downloads

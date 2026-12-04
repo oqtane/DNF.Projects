@@ -42,6 +42,8 @@
                         <option value="closedissue">Closed Issues</option>
                         <option value="openissue">Open Issues</option>
                         <option value="pr">Pull Requests</option>
+                        <option value="openpr">Open PRs</option>
+                        <option value="closedpr">Closed PRs</option>
                         <option value="download">Downloads</option>
                     </select>
                 </div>
@@ -123,6 +125,12 @@
                                     break;
                                 case "pr":
                                     @context.PullRequests
+                                    break;
+                                case "openpr":
+                                    @(context.OpenPullRequests?.ToString() ?? "-")
+                                    break;
+                                case "closedpr":
+                                    @(context.ClosedPullRequests?.ToString() ?? "-")
                                     break;
                                 case "download":
                                     @context.Downloads
@@ -214,6 +222,8 @@
                         project.ClosedIssues = 0;
                         project.OpenIssues = null;
                         project.PullRequests = 0;
+                        project.OpenPullRequests = null;
+                        project.ClosedPullRequests = null;
                         project.Downloads = 0;
 
                         var projectactivity = ProjectActivity.Where(item => item.ProjectId == project.ProjectId);
@@ -237,6 +247,10 @@
                             project.OpenIssues = projectactivity.Last().OpenIssues - first?.OpenIssues;
                             first = projectactivity.FirstOrDefault(item => item.PullRequests > 0);
                             project.PullRequests = projectactivity.Last().PullRequests - ((first != null) ? first.PullRequests : 0);
+                            first = projectactivity.FirstOrDefault(item => item.OpenPullRequests.HasValue);
+                            project.OpenPullRequests = projectactivity.Last().OpenPullRequests - first?.OpenPullRequests;
+                            first = projectactivity.FirstOrDefault(item => item.ClosedPullRequests.HasValue);
+                            project.ClosedPullRequests = projectactivity.Last().ClosedPullRequests - first?.ClosedPullRequests;
                             first = projectactivity.FirstOrDefault(item => item.Downloads > 0);
                             project.Downloads = projectactivity.Last().Downloads - ((first != null) ? first.Downloads : 0);
                         }
@@ -266,6 +280,12 @@
                             break;
                         case "pr":
                             _Projects = _Projects.OrderByDescending(item => item.PullRequests).ToList();
+                            break;
+                        case "openpr":
+                            _Projects = _Projects.OrderByDescending(item => item.OpenPullRequests).ToList();
+                            break;
+                        case "closedpr":
+                            _Projects = _Projects.OrderByDescending(item => item.ClosedPullRequests).ToList();
                             break;
                         case "download":
                             _Projects = _Projects.OrderByDescending(item => item.Downloads).ToList();
@@ -362,12 +382,18 @@
                         case "pr":
                             values.Add(_Projects[i].PullRequests);
                             break;
+                        case "openpr":
+                            values.Add(_Projects[i].OpenPullRequests);
+                            break;
+                        case "closedpr":
+                            values.Add(_Projects[i].ClosedPullRequests);
+                            break;
                         case "download":
                             values.Add(_Projects[i].Downloads);
                             break;
                     }
                 }
-                bool useBarChart = _metric == "openissue" || _metric == "closedissue";
+                bool useBarChart = _metric == "openissue" || _metric == "closedissue" || _metric == "openpr" || _metric == "closedpr";
                 object backgroundColor = useBarChart ? colors[0] : colors;
                 datasets.Add(new { label = FormatMetric(_metric), data = values.ToArray(), fill = false, backgroundColor });
                 var legend = new { display = true, position = "bottom", labels = new { fontColor = "white", fontSize = 16 } };
@@ -442,6 +468,10 @@
                 return "Open Issues";
             case "pr":
                 return "Pull Requests";
+            case "openpr":
+                return "Open PRs";
+            case "closedpr":
+                return "Closed PRs";
             case "download":
                 return "Downloads";
         }
