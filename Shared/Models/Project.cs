@@ -30,25 +30,12 @@ namespace DNF.Projects.Models
         public int Contributors { get; set; }
         [NotMapped]
         public int Commits { get; set; }
-        [NotMapped]
-        public int ClosedIssues { get; set; }
-        [NotMapped]
-        public int? OpenIssues { get; set; }
-        // Accept legacy snapshots without emitting the ambiguous Issues name.
-        [NotMapped]
-        [JsonPropertyName("Issues")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public int? LegacyIssues
-        {
-            get => null;
-            set
-            {
-                if (value.HasValue)
-                {
-                    ClosedIssues = value.Value;
-                }
-            }
-        }
+		[NotMapped]
+		public int Issues { get; set; }
+		[NotMapped]
+		public int? OpenIssues { get; set; }
+		[NotMapped]
+		public int? ClosedIssues { get; set; }
         [NotMapped]
         public int PullRequests { get; set; }
         [NotMapped]

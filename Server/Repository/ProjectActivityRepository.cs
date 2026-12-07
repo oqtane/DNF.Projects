@@ -33,7 +33,20 @@ namespace DNF.Projects.Repository
             }
             else
             {
-                _db.Entry(ProjectActivity).State = EntityState.Modified;
+                activity.Watchers = ProjectActivity.Watchers;
+				activity.Stars = ProjectActivity.Stars;
+				activity.Forks = ProjectActivity.Forks;
+				activity.Contributors = ProjectActivity.Contributors;
+				activity.Commits = ProjectActivity.Commits;
+				activity.Issues = ProjectActivity.Issues;
+				activity.OpenIssues = ProjectActivity.OpenIssues;
+				activity.ClosedIssues = ProjectActivity.ClosedIssues;
+				activity.PullRequests = ProjectActivity.PullRequests;
+				activity.OpenPullRequests = ProjectActivity.OpenPullRequests;
+				activity.ClosedPullRequests = ProjectActivity.ClosedPullRequests;
+				activity.Downloads = ProjectActivity.Downloads;
+
+				_db.Entry(activity).State = EntityState.Modified;
                 _db.SaveChanges();
             }
             return ProjectActivity;

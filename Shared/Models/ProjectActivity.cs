@@ -15,26 +15,15 @@ namespace DNF.Projects.Models
         public int Forks { get; set; }
         public int Contributors { get; set; }
         public int Commits { get; set; }
-        public int ClosedIssues { get; set; }
-        public int? OpenIssues { get; set; }
-        // Accept legacy snapshots without emitting the ambiguous Issues name.
-        [NotMapped]
-        [JsonPropertyName("Issues")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public int? LegacyIssues
-        {
-            get => null;
-            set
-            {
-                if (value.HasValue)
-                {
-                    ClosedIssues = value.Value;
-                }
-            }
-        }
-        public int PullRequests { get; set; }
+		// Issues cannot be a calculated value because historically this module only tracked the total number of Issues and not the number of Open or Closed Issues
+		public int Issues { get; set; }
+		public int? OpenIssues { get; set; }
+		public int? ClosedIssues { get; set; }
+		// PullRequests cannot be a calculated value because historically this module only tracked the total number of Pull Requests and not the number of Open or Closed Pull Requests
+		public int PullRequests { get; set; }
         public int? OpenPullRequests { get; set; }
         public int? ClosedPullRequests { get; set; }
+
         public int Downloads { get; set; }
 
         public Project Project { get; set; }

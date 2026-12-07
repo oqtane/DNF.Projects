@@ -69,8 +69,9 @@ namespace DNF.Projects.Jobs
                             activity.Watchers = yesterday.Watchers;
                             activity.Contributors = yesterday.Contributors;
                             activity.Commits = yesterday.Commits;
-                            activity.ClosedIssues = yesterday.ClosedIssues;
-                            activity.OpenIssues = yesterday.OpenIssues;
+                            activity.Issues = yesterday.Issues;
+							activity.OpenIssues = yesterday.OpenIssues;
+							activity.ClosedIssues = yesterday.ClosedIssues;
                             activity.PullRequests = yesterday.PullRequests;
                             activity.OpenPullRequests = yesterday.OpenPullRequests;
                             activity.ClosedPullRequests = yesterday.ClosedPullRequests;
@@ -138,16 +139,18 @@ namespace DNF.Projects.Jobs
                             log += " - Error: " + request.Resource + " - " + ex.Message;
                         }
 
-                        // get open issues
-                        try
-                        {
+						// get open issues
+						int? openIssues = null;
+						int? closedIssues = null;						
+						try
+						{
                             restRequests = ThrottleRestRequests(restRequests);
                             searchRequests = ThrottleSearchRequests(searchRequests);
                             request = new RestRequest("search/issues?q=repo:" + resource + "+type:issue+state:open");
                             request.AddHeader("Authorization", "Bearer " + settings["GithubToken"]);
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
-                            activity.OpenIssues = int.Parse(jObject["total_count"].ToString());
+                            openIssues = int.Parse(jObject["total_count"].ToString());
                         }
                         catch (Exception ex)
                         {
@@ -164,7 +167,7 @@ namespace DNF.Projects.Jobs
                             request.AddHeader("Authorization", "Bearer " + settings["GithubToken"]);
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
-                            activity.ClosedIssues = int.Parse(jObject["total_count"].ToString());
+                            closedIssues = int.Parse(jObject["total_count"].ToString());
                         }
                         catch (Exception ex)
                         {
@@ -172,8 +175,13 @@ namespace DNF.Projects.Jobs
                             log += " - Error: " + request.Resource + " - " + ex.Message;
                         }
 
+						if (openIssues.HasValue && closedIssues.HasValue)
+						{
+							activity.Issues = openIssues.Value + closedIssues.Value;
+						}
+						
                         // get open pull requests
-                        int? openPullRequests = null;
+						int? openPullRequests = null;
                         int? closedPullRequests = null;
                         try
                         {

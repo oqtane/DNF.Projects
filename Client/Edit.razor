@@ -68,7 +68,10 @@
             <div class="row mb-1 align-items-center">
                 <Label Class="col-sm-3" For="_date" HelpText="Date When Activity Metrics Were Recorded">Date: </Label>
                 <div class="col-sm-9">
-                    <input id="_date" class="form-control" @bind="@_date" />
+                    <div class="input-group">
+                        <input id="_date" class="form-control" @bind="@_date" />
+                        <button type="button" class="btn btn-secondary" @onclick="@Load" tabindex="-1">Load</button>
+                    </div>
                 </div>
             </div>
             <div class="row mb-1 align-items-center">
@@ -102,15 +105,21 @@
                 </div>
             </div>
             <div class="row mb-1 align-items-center">
-                <Label Class="col-sm-3" For="_closedissues" HelpText="Number of Closed Issues">Closed Issues: </Label>
+                <Label Class="col-sm-3" For="_issues" HelpText="Number of Issues (Leave Blank If Unknown)">Issues: </Label>
                 <div class="col-sm-9">
-                    <input id="_closedissues" class="form-control" @bind="@_closedissues" />
+                    <input id="_issues" class="form-control" @bind="@_issues" />
                 </div>
             </div>
             <div class="row mb-1 align-items-center">
                 <Label Class="col-sm-3" For="_openissues" HelpText="Number of Open Issues (Leave Blank If Unknown)">Open Issues: </Label>
                 <div class="col-sm-9">
                     <input id="_openissues" class="form-control" @bind="@_openissues" />
+                </div>
+            </div>
+            <div class="row mb-1 align-items-center">
+                <Label Class="col-sm-3" For="_closedissues" HelpText="Number of Closed Issues">Closed Issues: </Label>
+                <div class="col-sm-9">
+                    <input id="_closedissues" class="form-control" @bind="@_closedissues" />
                 </div>
             </div>
             <div class="row mb-1 align-items-center">
@@ -165,8 +174,9 @@
     string _forks;
     string _contributors;
     string _commits;
-    string _closedissues;
+    string _issues;
     string _openissues;
+    string _closedissues;
     string _pullrequests;
     string _openpullrequests;
     string _closedpullrequests;
@@ -210,6 +220,37 @@
         }
     }
 
+    private async Task Load()
+    {
+        if (!string.IsNullOrEmpty(_date) && DateTime.TryParse(_date, out DateTime date))
+        {
+            var activity = await ProjectActivityService.GetProjectActivityAsync(_id, date.Date, date.Date, ModuleState.ModuleId);
+            if (activity.Any())
+            {
+                _watchers = activity.First().Watchers.ToString();
+                _stars = activity.First().Stars.ToString();
+                _forks = activity.First().Forks.ToString();
+                _contributors = activity.First().Contributors.ToString();
+                _commits = activity.First().Commits.ToString();
+                _issues = activity.First().Issues.ToString();
+                _openissues = activity.First().OpenIssues?.ToString();
+                _closedissues = activity.First().ClosedIssues?.ToString();
+                _pullrequests = activity.First().PullRequests.ToString();
+                _openpullrequests = activity.First().OpenPullRequests?.ToString();
+                _closedpullrequests = activity.First().ClosedPullRequests?.ToString();
+                _downloads = activity.First().Downloads.ToString();
+            }
+            else
+            {
+                AddModuleMessage("Activity Does Not Exist For Date Specified", MessageType.Warning);
+            }
+        }
+        else
+        {
+            AddModuleMessage("You Must Specify A Valid Date", MessageType.Warning);    
+        }
+    }
+
     private async Task Save()
     {
         try
@@ -236,8 +277,9 @@
                     activity.Forks = (string.IsNullOrEmpty(_forks) ? 0 : int.Parse(_forks));
                     activity.Contributors = (string.IsNullOrEmpty(_contributors) ? 0 : int.Parse(_contributors));
                     activity.Commits = (string.IsNullOrEmpty(_commits) ? 0 : int.Parse(_commits));
-                    activity.ClosedIssues = (string.IsNullOrEmpty(_closedissues) ? 0 : int.Parse(_closedissues));
+                    activity.Issues = (string.IsNullOrEmpty(_issues) ? 0 : int.Parse(_issues));
                     activity.OpenIssues = (string.IsNullOrEmpty(_openissues) ? (int?)null : int.Parse(_openissues));
+                    activity.ClosedIssues = (string.IsNullOrEmpty(_closedissues) ? 0 : int.Parse(_closedissues));
                     activity.PullRequests = (string.IsNullOrEmpty(_pullrequests) ? 0 : int.Parse(_pullrequests));
                     activity.OpenPullRequests = (string.IsNullOrEmpty(_openpullrequests) ? (int?)null : int.Parse(_openpullrequests));
                     activity.ClosedPullRequests = (string.IsNullOrEmpty(_closedpullrequests) ? (int?)null : int.Parse(_closedpullrequests));

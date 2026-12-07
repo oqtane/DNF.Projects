@@ -52,8 +52,9 @@
                     <th>Forks</th>
                     <th>Contributors</th>
                     <th>Commits</th>
-                    <th>Closed Issues</th>
+                    <th>Issues</th>
                     <th>Open Issues</th>
+                    <th>Closed Issues</th>
                     <th>PRs</th>
                     <th>Open PRs</th>
                     <th>Closed PRs</th>
@@ -66,8 +67,9 @@
                     <td>@(context.Forks)</td>
                     <td>@(context.Contributors)</td>
                     <td>@(context.Commits)</td>
-                    <td>@(context.ClosedIssues)</td>
+                    <td>@(context.Issues)</td>
                     <td>@(context.OpenIssues?.ToString() ?? "-")</td>
+                    <td>@(context.ClosedIssues)</td>
                     <td>@(context.PullRequests)</td>
                     <td>@(context.OpenPullRequests?.ToString() ?? "-")</td>
                     <td>@(context.ClosedPullRequests?.ToString() ?? "-")</td>
@@ -172,8 +174,8 @@
 
             if (_refresh)
             {
-                string[] metrics = new string[] { "Watchers", "Stars", "Forks", "Contributors", "Commits", "Closed Issues", "Open Issues", "Pull Requests", "Open PRs", "Closed PRs", "Downloads" };
-                string[] colors = new string[] { "#FF0000", "#FF8000", "#FFFF00", "#00FF00", "#00FFFF", "#0080FF", "#FF00FF", "#0000FF", "#FF80C0", "#80C0FF", "#8000FF" };
+                string[] metrics = new string[] { "Watchers", "Stars", "Forks", "Contributors", "Commits", "Issues", "Open Issues", "Closed Issues", "Pull Requests", "Open PRs", "Closed PRs", "Downloads" };
+                string[] colors = new string[] { "#FF0000", "#FF8000", "#FFFF00", "#00FF00", "#00FFFF", "#0080FF", "#0080FF", "#0080FF", "#0000FF", "#0000FF", "#0000FF", "#8000FF" };
 
                 // pivot data for chart
                 List<string> labels = new List<string>();
@@ -190,8 +192,9 @@
                     data["Forks"].Add(activity.Forks);
                     data["Contributors"].Add(activity.Contributors);
                     data["Commits"].Add(activity.Commits);
-                    data["Closed Issues"].Add(activity.ClosedIssues);
+                    data["Issues"].Add(activity.Issues);
                     data["Open Issues"].Add(activity.OpenIssues);
+                    data["Closed Issues"].Add(activity.ClosedIssues);
                     data["Pull Requests"].Add(activity.PullRequests);
                     data["Open PRs"].Add(activity.OpenPullRequests);
                     data["Closed PRs"].Add(activity.ClosedPullRequests);

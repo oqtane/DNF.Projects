@@ -17,31 +17,19 @@ namespace DNF.Projects.Migrations
 
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.RenameColumn(
-                name: RewriteName("Issues"),
-                table: RewriteName("DNFProjectActivity"),
-                newName: RewriteName("ClosedIssues"));
             var projectActivityEntityBuilder = new ProjectActivityEntityBuilder(migrationBuilder, ActiveDatabase);
-            projectActivityEntityBuilder.AddIntegerColumn("OpenIssues", true);
+			projectActivityEntityBuilder.AddIntegerColumn("OpenIssues", true);
+			projectActivityEntityBuilder.AddIntegerColumn("ClosedIssues", true);
             projectActivityEntityBuilder.AddIntegerColumn("OpenPullRequests", true);
             projectActivityEntityBuilder.AddIntegerColumn("ClosedPullRequests", true);
-        }
+            // due to a bug in version < 1.0.8 the Issues value only contained Closed Issues - not Open + Closed
+            projectActivityEntityBuilder.UpdateData("ClosedIssues", "Issues");
+			projectActivityEntityBuilder.UpdateData("Issues", 0);
+		}
 
-        protected override void Down(MigrationBuilder migrationBuilder)
+		protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: RewriteName("ClosedPullRequests"),
-                table: RewriteName("DNFProjectActivity"));
-            migrationBuilder.DropColumn(
-                name: RewriteName("OpenPullRequests"),
-                table: RewriteName("DNFProjectActivity"));
-            migrationBuilder.DropColumn(
-                name: RewriteName("OpenIssues"),
-                table: RewriteName("DNFProjectActivity"));
-            migrationBuilder.RenameColumn(
-                name: RewriteName("ClosedIssues"),
-                table: RewriteName("DNFProjectActivity"),
-                newName: RewriteName("Issues"));
+            // not implemented
         }
     }
 }
