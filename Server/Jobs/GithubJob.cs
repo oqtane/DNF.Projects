@@ -151,7 +151,8 @@ namespace DNF.Projects.Jobs
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
                             openIssues = int.Parse(jObject["total_count"].ToString());
-                        }
+                            activity.OpenIssues = openIssues;
+						}
                         catch (Exception ex)
                         {
                             error = true;
@@ -168,7 +169,8 @@ namespace DNF.Projects.Jobs
                             response = client.Execute(request);
                             jObject = JsonNode.Parse(response.Content).AsObject();
                             closedIssues = int.Parse(jObject["total_count"].ToString());
-                        }
+                            activity.ClosedIssues = closedIssues;
+						}
                         catch (Exception ex)
                         {
                             error = true;
